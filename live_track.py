@@ -74,12 +74,24 @@ class Association:
 
 class LiveTracker:
     """One tracker per continuous 30 fps view. Start a new instance after a camera cut."""
-    def __init__(self):
+    def __init__(self, mode="kalman"):
+        if mode not in ("kalman","beam","peak"):
+            raise ValueError("Choose kalman, beam or peak")
+        self.mode = mode
         self.detector = SpotDetector()
         self.association = Association()
+        if mode == "kalman":
+            from live_motion import Motion
+            self.motion = Motion()
 
     def push(self, frame):
-        fix = self.association.step(self.detector.push(frame))
+        spots = self.detector.push(frame)
+        if self.mode == "peak":
+            fix = Fix(spots[0].x,spots[0].y,"observed",spots[0].strength) if spots else None
+        else:
+            fix = self.association.step(spots)
+            if self.mode == "kalman":
+                fix = self.motion.update(fix)
         if fix is None:
             return None
         height,width = frame.shape[:2]
