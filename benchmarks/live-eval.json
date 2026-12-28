@@ -1,0 +1,174 @@
+{
+  "split": "evaluation",
+  "python": "3.13.8",
+  "machine": "arm64",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "cv_threads": 10,
+  "timing": "push only, milliseconds per frame, excludes file decoding and drawing",
+  "implementation": {
+    "live_candidates.py": "5e4af7d057816836cdcc0741f7f6d654a64476c1aecfe328e7441f683c2ebeb8",
+    "live_track.py": "56623ca5637e85bea16dfd4b3a12cd92ce1f1edac7b074b33e4303bf33e59b37",
+    "live_motion.py": "6cb7accc5115d2a1388387274c5adb8da060f3a179060f1efe5de8542eeb6571"
+  },
+  "clips": {
+    "game2": {
+      "sha256": "c2709ea66ed40fd36c89650e485f08e5e66e68464c9ca717f7f7dc30cb5ceeae",
+      "prefix_lengths_verified": [
+        45,
+        121,
+        179
+      ],
+      "peak": {
+        "within8": 11,
+        "visible": 199,
+        "misses": 1,
+        "accuracy": 0.05528,
+        "median_px_if_located": 295.08,
+        "p95_px_if_located": 575.04,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "beam": {
+        "within8": 146,
+        "visible": 199,
+        "misses": 17,
+        "accuracy": 0.73367,
+        "median_px_if_located": 3.81,
+        "p95_px_if_located": 38.45,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "kalman": {
+        "within8": 145,
+        "visible": 199,
+        "misses": 13,
+        "accuracy": 0.72864,
+        "median_px_if_located": 4.07,
+        "p95_px_if_located": 48.27,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      }
+    },
+    "game5": {
+      "sha256": "e927e1b4f4203b18ebff4fc83a30e95db5a3cd36064dd8a1ab34e8985bf85572",
+      "prefix_lengths_verified": [
+        43,
+        116,
+        171
+      ],
+      "peak": {
+        "within8": 37,
+        "visible": 191,
+        "misses": 1,
+        "accuracy": 0.19372,
+        "median_px_if_located": 215.39,
+        "p95_px_if_located": 649.0,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "beam": {
+        "within8": 145,
+        "visible": 191,
+        "misses": 30,
+        "accuracy": 0.75916,
+        "median_px_if_located": 2.5,
+        "p95_px_if_located": 78.21,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "kalman": {
+        "within8": 147,
+        "visible": 191,
+        "misses": 28,
+        "accuracy": 0.76963,
+        "median_px_if_located": 2.56,
+        "p95_px_if_located": 73.89,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      }
+    },
+    "game7": {
+      "sha256": "92929ee6f356679c14d3d4955cd4179f3c77083a5b44c4caec1d99dd929de7f3",
+      "prefix_lengths_verified": [
+        46,
+        123,
+        181
+      ],
+      "peak": {
+        "within8": 16,
+        "visible": 201,
+        "misses": 8,
+        "accuracy": 0.0796,
+        "median_px_if_located": 156.0,
+        "p95_px_if_located": 468.13,
+        "hidden_with_estimate": 1,
+        "hidden": 1
+      },
+      "beam": {
+        "within8": 149,
+        "visible": 201,
+        "misses": 20,
+        "accuracy": 0.74129,
+        "median_px_if_located": 3.32,
+        "p95_px_if_located": 31.2,
+        "hidden_with_estimate": 0,
+        "hidden": 1
+      },
+      "kalman": {
+        "within8": 149,
+        "visible": 201,
+        "misses": 22,
+        "accuracy": 0.74129,
+        "median_px_if_located": 3.31,
+        "p95_px_if_located": 29.52,
+        "hidden_with_estimate": 0,
+        "hidden": 1
+      }
+    }
+  },
+  "overall": {
+    "peak": {
+      "within8": 64,
+      "visible": 591,
+      "misses": 10,
+      "accuracy": 0.10829,
+      "median_px_if_located": 212.27,
+      "p95_px_if_located": 574.89,
+      "hidden_with_estimate": 1,
+      "hidden": 1,
+      "frames": 592,
+      "p50_ms": 1.421,
+      "p95_ms": 1.858,
+      "over_33ms": 0
+    },
+    "beam": {
+      "within8": 440,
+      "visible": 591,
+      "misses": 67,
+      "accuracy": 0.7445,
+      "median_px_if_located": 2.95,
+      "p95_px_if_located": 38.41,
+      "hidden_with_estimate": 0,
+      "hidden": 1,
+      "frames": 592,
+      "p50_ms": 1.498,
+      "p95_ms": 1.918,
+      "over_33ms": 0
+    },
+    "kalman": {
+      "within8": 441,
+      "visible": 591,
+      "misses": 63,
+      "accuracy": 0.74619,
+      "median_px_if_located": 3.02,
+      "p95_px_if_located": 45.07,
+      "hidden_with_estimate": 0,
+      "hidden": 1,
+      "frames": 592,
+      "p50_ms": 1.507,
+      "p95_ms": 1.988,
+      "over_33ms": 0
+    }
+  }
+}
