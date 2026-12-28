@@ -261,6 +261,9 @@ class SharedClock(unittest.TestCase):
         self.assertTrue(any(far is not None for _,far,_ in rows))
 
     def test_demo_can_never_be_a_market_observation(self):
+        from session_video import RECORDINGS, OUT
+        if not (RECORDINGS/'test-reel.mp4').is_file() or not OUT.is_file():
+            self.skipTest('Requires a local test reel and motion threshold')
         with tempfile.TemporaryDirectory() as td:
             folder=cs.demo(root=Path(td),pace=False)
             session=cs.summarize(folder)

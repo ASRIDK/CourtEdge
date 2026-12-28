@@ -53,6 +53,7 @@ class Ball(unittest.TestCase):
         self.assertEqual(events(track, poses, 1920, 1080, 30, H), [])
 
 
+@unittest.skipUnless((ROOT/'output/analysis.json').is_file(), 'Generate the optional Vienna analysis first')
 class ViennaRegression(unittest.TestCase):
     """These checks are against the development clip, not held-out validation."""
     @classmethod
