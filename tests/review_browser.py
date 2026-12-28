@@ -1,5 +1,7 @@
 """Run with Python Playwright and local Chrome. All pages and exports stay offline."""
+import math
 from pathlib import Path
+from time import perf_counter
 from playwright.sync_api import sync_playwright
 
 
@@ -109,10 +111,54 @@ def exercise(page, width):
     print(f'{width}px | two reviewed rows, all other rows unchanged, undo restored original CSV')
 
 
+def timed_repairs(page):
+    """Isolate UI overhead. A script already knows every bad frame and the correct answer."""
+    page.reload()
+    page.wait_for_function('document.querySelector("#film").readyState >= 2')
+    expected = download(page, 'court-kalman.csv').splitlines()
+    repairs = {}
+    for frame, (target, guess, _, _) in enumerate(page.evaluate('rows')):
+        if target and (not guess or math.dist(target, guess[:2]) > 8):
+            repairs[frame] = target
+        elif not target and guess:
+            repairs[frame] = None
+    assert len(repairs) == 24
+    start = perf_counter()
+    page.locator('#repair').click()
+    for frame, target in repairs.items():
+        page.locator('#scrub').evaluate("""(el, frame) => {
+            el.value = frame;
+            el.dispatchEvent(new Event('input'));
+        }""", frame)
+        paused(page)
+        prefix = expected[frame + 1].split(',')[:2]
+        if target:
+            x, y = map(str, target)
+            page.locator('#editX').fill(x)
+            page.locator('#editY').fill(y)
+            page.locator('#place').click()
+            suffix = [x, y, 'manual']
+        else:
+            page.locator('#hideBall').click()
+            suffix = ['', '', 'hidden']
+        expected[frame + 1] = ','.join(prefix + suffix)
+    page.locator('#repair').click()
+    result = download(page, 'court-kalman-reviewed.csv')
+    duration = perf_counter() - start
+    assert result.splitlines() == expected
+    assert page.locator('#sessionTime').is_visible()
+    assert page.locator('#hit').inner_text() == '93.8%'
+    print(f'{duration:.2f} s | 24 scripted repairs through CSV download, excludes human review')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         with pw.chromium.launch(channel='chrome', headless=True) as browser:
             for width in (320, 390, 820, 1360):
                 page = browser.new_page(viewport={'width': width, 'height': 850}, offline=True)
                 exercise(page, width)
+                if width == 1360:
+                    print('Chrome', browser.version)
+                    for _ in range(3):
+                        timed_repairs(page)
                 page.close()
