@@ -1,0 +1,212 @@
+{
+  "split": "development",
+  "python": "3.13.8",
+  "machine": "arm64",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "cv_threads": 10,
+  "timing": "push only, milliseconds per frame, excludes file decoding and drawing",
+  "implementation": {
+    "live_candidates.py": "5e4af7d057816836cdcc0741f7f6d654a64476c1aecfe328e7441f683c2ebeb8",
+    "live_track.py": "56623ca5637e85bea16dfd4b3a12cd92ce1f1edac7b074b33e4303bf33e59b37",
+    "live_motion.py": "6cb7accc5115d2a1388387274c5adb8da060f3a179060f1efe5de8542eeb6571"
+  },
+  "clips": {
+    "game1": {
+      "sha256": "914cce541a691da0da909935af98206ae9931547a335a07b299a040001533c9a",
+      "prefix_lengths_verified": [
+        47,
+        126,
+        186
+      ],
+      "peak": {
+        "within8": 5,
+        "visible": 202,
+        "misses": 1,
+        "accuracy": 0.02475,
+        "median_px_if_located": 304.24,
+        "p95_px_if_located": 553.28,
+        "hidden_with_estimate": 5,
+        "hidden": 5
+      },
+      "beam": {
+        "within8": 163,
+        "visible": 202,
+        "misses": 15,
+        "accuracy": 0.80693,
+        "median_px_if_located": 3.33,
+        "p95_px_if_located": 16.32,
+        "hidden_with_estimate": 4,
+        "hidden": 5
+      },
+      "kalman": {
+        "within8": 163,
+        "visible": 202,
+        "misses": 13,
+        "accuracy": 0.80693,
+        "median_px_if_located": 3.28,
+        "p95_px_if_located": 17.61,
+        "hidden_with_estimate": 5,
+        "hidden": 5
+      }
+    },
+    "game3": {
+      "sha256": "41f4b45f68d0133b9884689515a146abbddf85e07629a6cda0dd1e58abb4c4e4",
+      "prefix_lengths_verified": [
+        40,
+        107,
+        159
+      ],
+      "peak": {
+        "within8": 38,
+        "visible": 177,
+        "misses": 4,
+        "accuracy": 0.21469,
+        "median_px_if_located": 141.55,
+        "p95_px_if_located": 475.73,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "beam": {
+        "within8": 112,
+        "visible": 177,
+        "misses": 40,
+        "accuracy": 0.63277,
+        "median_px_if_located": 4.49,
+        "p95_px_if_located": 407.45,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "kalman": {
+        "within8": 114,
+        "visible": 177,
+        "misses": 31,
+        "accuracy": 0.64407,
+        "median_px_if_located": 4.87,
+        "p95_px_if_located": 400.64,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      }
+    },
+    "game4": {
+      "sha256": "22ad0232883c37a4b7fefee3b2a5084edf706ac22a1f1ed06dc95ab7187f9248",
+      "prefix_lengths_verified": [
+        25,
+        68,
+        100
+      ],
+      "peak": {
+        "within8": 21,
+        "visible": 112,
+        "misses": 1,
+        "accuracy": 0.1875,
+        "median_px_if_located": 139.98,
+        "p95_px_if_located": 298.84,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "beam": {
+        "within8": 106,
+        "visible": 112,
+        "misses": 2,
+        "accuracy": 0.94643,
+        "median_px_if_located": 2.35,
+        "p95_px_if_located": 5.43,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "kalman": {
+        "within8": 107,
+        "visible": 112,
+        "misses": 2,
+        "accuracy": 0.95536,
+        "median_px_if_located": 2.35,
+        "p95_px_if_located": 4.64,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      }
+    },
+    "game9": {
+      "sha256": "f79174ed4bfe73f8d58deabefc5bef1959ecdb6be3193b3f21b8261d818ff0c7",
+      "prefix_lengths_verified": [
+        59,
+        157,
+        232
+      ],
+      "peak": {
+        "within8": 25,
+        "visible": 258,
+        "misses": 1,
+        "accuracy": 0.0969,
+        "median_px_if_located": 192.8,
+        "p95_px_if_located": 458.27,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "beam": {
+        "within8": 183,
+        "visible": 258,
+        "misses": 30,
+        "accuracy": 0.7093,
+        "median_px_if_located": 2.76,
+        "p95_px_if_located": 485.76,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      },
+      "kalman": {
+        "within8": 183,
+        "visible": 258,
+        "misses": 26,
+        "accuracy": 0.7093,
+        "median_px_if_located": 2.84,
+        "p95_px_if_located": 485.36,
+        "hidden_with_estimate": 0,
+        "hidden": 0
+      }
+    }
+  },
+  "overall": {
+    "peak": {
+      "within8": 89,
+      "visible": 749,
+      "misses": 7,
+      "accuracy": 0.11883,
+      "median_px_if_located": 202.31,
+      "p95_px_if_located": 497.7,
+      "hidden_with_estimate": 5,
+      "hidden": 5,
+      "frames": 754,
+      "p50_ms": 1.4,
+      "p95_ms": 2.043,
+      "over_33ms": 0
+    },
+    "beam": {
+      "within8": 564,
+      "visible": 749,
+      "misses": 87,
+      "accuracy": 0.753,
+      "median_px_if_located": 3.04,
+      "p95_px_if_located": 99.73,
+      "hidden_with_estimate": 4,
+      "hidden": 5,
+      "frames": 754,
+      "p50_ms": 1.55,
+      "p95_ms": 2.909,
+      "over_33ms": 0
+    },
+    "kalman": {
+      "within8": 567,
+      "visible": 749,
+      "misses": 72,
+      "accuracy": 0.75701,
+      "median_px_if_located": 3.08,
+      "p95_px_if_located": 108.73,
+      "hidden_with_estimate": 5,
+      "hidden": 5,
+      "frames": 754,
+      "p50_ms": 1.489,
+      "p95_ms": 1.941,
+      "over_33ms": 0
+    }
+  }
+}
