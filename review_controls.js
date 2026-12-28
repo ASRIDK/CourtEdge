@@ -64,7 +64,7 @@ function refreshEditor() {
   $('undo').disabled = !enabled || !edits.canUndo();
   const index = flags.findIndex(flag => flag.frame === idx);
   const reasons = {missing: 'No estimate', coast: 'Inferred position',
-    disagreement: 'Trackers differ by more than 16 px'};
+    disagreement: 'Trackers over 16 px apart'};
   $('reason').hidden = index < 0;
   $('reason').textContent = index < 0 ? '' :
     'Raw flag ' + (index + 1) + '/' + flags.length + ' · ' + reasons[flags[index].reason];

@@ -2,9 +2,21 @@
 
 Follow a tennis ball through a rally, step through a missed detection and see how a tracker recovers. The live path processes one frame at a time. The older [offline analysis](RESEARCH.md) can look ahead to reconstruct a completed rally.
 
-**Start with [CourtEdge.html](CourtEdge.html).** Download and open it in a browser with H.264 playback. The self-contained file contains a synthetic six-shot example. Try **Next gap**, turn on **Known center**, and switch methods without moving the playhead. The strongest spot works unusually well on the clean simulation and poorly on real footage.
+**[Download the offline demo](https://github.com/ASRIDK/CourtEdge/raw/refs/heads/main/CourtEdge.html)** and open it in a browser with H.264 playback. In the six-shot simulation, the Kalman tracker follows a bystander instead of the ball. Both frames 092 and 093 look like successful detections to the tracker.
 
-![CourtEdge trajectory and frame controls](preview.png)
+1. Choose **Try a repair**. The ball is invisible on frame 092. Choose **Mark hidden**.
+2. Step forward with **›**. On frame 093 the estimate is 588.8 pixels off. Click the yellow ball or enter X 711 and Y 365 and choose **Place**.
+3. Export **Reviewed CSV**. Only two rows change. The raw tracker score stays at 93.8%. **Undo** walks back through your changes and **Restore frame** clears a single correction.
+
+![CourtEdge after repairing the bystander error on frame 093](preview.png)
+
+## What deserves attention?
+
+**Next gap** visits the start of each gap. **Next flag** steps through every inferred or missing point and every frame where the selected tracker places the ball more than 16 pixels from another tracker. At that separation the two positions cannot both be within 8 pixels of the same center. Either tracker could be wrong.
+
+On the synthetic example, inspecting all 15 Kalman gap frames exposed **12 of 24** issues. Adding disagreements exposed **20 of 24** in 23 frames. Four hidden-ball estimates still escaped review. For the strongest-spot method, 14 of 22 flags pointed to acceptable frames. [See the counts and limitations](CHECKS.md#manual-review-experiment).
+
+Use **Repair track** at any paused frame. Green marks on the timeline show edits. The original methods, flags, coverage and benchmark stay intact. The edits apply to all methods until reload. **Export before closing** to keep the reviewed positions. No files are sent to a server.
 
 ## First run
 
@@ -34,7 +46,9 @@ python3 live.py --camera 0 --show
 
 Only the final command opens a camera. Output paths must be new. A review embeds up to 900 frames of re-encoded footage, so keep private sessions under the ignored `output/` directory. Camera capture was not tested on a physical device. No external service receives the video.
 
-A log row contains the zero-based frame number and a ball position in input pixels, or null. The status `observed` means a spot contributed to the estimate. The status `coast` means the model bridged a gap. The route score is a heuristic, not a probability. The browser CSV gives the frame, seconds, x and y in 1280 × 720 review coordinates, and status.
+A log row contains the zero-based frame number and a ball position in input pixels, or null. The status `observed` means a spot contributed to the estimate. The status `coast` means the model bridged a gap. The route score is a heuristic, not a probability.
+
+The browser CSV gives the zero-based frame, seconds, x and y in 1280 × 720 review coordinates, and status. Display frame 093 corresponds to CSV frame 92. A missing estimate is `missing`, a placed point is `manual` and a deliberately suppressed position is `hidden` with blank coordinates. Edited downloads end in `-reviewed.csv`. The CSV contains positions only. Reloading the HTML starts a fresh session.
 
 ## What worked on real clips
 

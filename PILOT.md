@@ -17,6 +17,12 @@ A first interview can test willingness to pay **€15 for a manually checked ses
 
 For a €15 trial, calculate the effective hourly return as 60 × (price minus direct costs) divided by hands-on minutes. Include setup and corrections. If tracking repairs consume the time saved, prioritize faster manual correction or drop the offer.
 
+## Measuring repair time
+
+Keep a separate stopwatch running from opening the rally to saving the checked export. **Repair time** counts the time the editor is open in a visible tab. It pauses on playback, **Done** or tab hiding, then resumes when editing continues. It includes idle time in the open editor. Record both times before reloading. The CSV stores the track alone.
+
+On a new permitted clip, have an independent reviewer mark the positions and occlusions without using tracker suggestions. Compare gap-only review with the added disagreement flags on matched rallies. Record the number of frames inspected, placements, suppressed points, remaining visible errors and missed occlusions. Review a sample of unflagged frames too. The [synthetic exercise](CHECKS.md#manual-review-experiment) shows why unanimous tracker agreement can still be wrong.
+
 ## Boundaries
 
 Keep lessons private, avoid selling or sharing the benchmark footage and verify rights for any models and media before commercial use. Exclude line calls, medical diagnoses, speed claims, wagers and real-money execution. Never use an inferred point as proof that a player made contact.

@@ -1,4 +1,4 @@
-// A 16 px separation means two points cannot both lie within 8 px of one center.
+// Points more than 16 px apart cannot both lie within 8 px of one center.
 // This is a reason to inspect a frame, never a choice between the two points.
 function reviewFlags(rows, method) {
   if (![1, 2, 3].includes(method)) throw new RangeError('Invalid tracking method');
