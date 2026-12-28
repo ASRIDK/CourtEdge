@@ -5,27 +5,65 @@
 .tools{margin-top:21px;gap:8px}.tools time{margin-left:auto;font-size:13px;color:#cad6de}button,select{border:1px solid #36424b;background:#1a222a;font:inherit;font-weight:500;font-size:13px;color:#deebf4;cursor:pointer;padding:9px 13px;border-radius:7px;line-height:1.2}button:hover,select:hover{border-color:#85b3d4}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e6faa1;outline-offset:3px}#play{background:#d6f787;color:#111c1a;border-color:#d6f787;min-width:84px;font-weight:650}#next,#prev{font-size:16px;padding:7px 13px}.opts{flex-wrap:wrap;font-size:12px;color:#b1bfcb;gap:18px}.opts label{display:flex;align-items:center;gap:5px}input[type=checkbox]{accent-color:#ccea8c}aside{padding:22px}.line{height:1px;background:#2c363f;margin:18px 0}#method{width:100%;margin:12px 0 10px;font-size:14px}.stat{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:12px}.stat span{font-size:12px;color:#acbdc8}.stat strong{display:block;font-size:22px;letter-spacing:-.035em;font-weight:540}#now{font-size:13px;color:#a8deff}.bar{height:6px;border-radius:2px;display:flex;overflow:hidden;background:#48555f;margin:15px 0}.bar b{background:#75b9de}.bar i{background:#f1ad6b}.key{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;font-size:13px;color:#bfd0de}.key em{width:7px;height:7px;border-radius:50%;background:#75b9de}.key b{font-weight:500;color:white}#jump{margin-top:16px;width:100%}.note{margin:20px auto;color:#aebec9;line-height:1.6}.note strong{color:#eaf2f8;font-weight:550}footer{margin-top:30px;border-top:1px solid #293239;padding:15px 0 30px}#fallback{color:#ffc480}
 @media(max-width:850px){.grid{grid-template-columns:1fr}aside{padding:18px}.lead{margin-top:22px}.controls{padding:15px}.stat{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:19px}#ticks{gap:0}header{height:59px}}
 @media(max-width:540px){main,header{width:94%}#brand{font-size:18px}.micro{font-size:10px}.lead{display:block;margin:20px 0 14px}.lead button{margin-top:13px}.tools{gap:5px}.tools time{font-size:11px}#play{min-width:61px}#next,#prev,select,#play{padding-inline:9px}.tag{left:10px;top:8px}.stat{grid-template-columns:1fr 1fr}.stat strong{font-size:20px}.label small{font-size:10px}footer{display:block}.frame .tag{font-size:9px}#ticks{height:16px}.opts{gap:9px}.controls{padding:14px 12px}}
+.actions,.edit-tools,.coords,.edit-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actions{flex-shrink:0}.actions button{margin:0}#exercise{color:#d6f787}
+.opts{gap:10px}#repair{margin-left:auto}#repair[aria-pressed=true],#place{background:#d6f787;color:#111c1a;border-color:#d6f787}
+button:disabled{opacity:.48;cursor:default;border-color:#36424b}
+#editor{border-top:1px solid #354048;padding:16px 20px;background:#10171d}
+.edit-tools{justify-content:space-between;margin:12px 0}.coords label{font:12px Menlo,monospace;color:#bfd0de}
+.coords input{font:inherit;color:#edf5fc;background:#0b1014;border:1px solid #394955;border-radius:5px;width:68px;padding:9px 5px}
+.edit-foot{justify-content:space-between}#changes,#instruction{color:#d6f787}
+.frame.ready{cursor:crosshair}.frame.ready .tag{display:none}
+#ticks b.edited{box-shadow:inset 0 -5px #d6f787}
+.left:has(#repair[aria-pressed=true]) .controls .line{display:none}
+.left:has(#repair[aria-pressed=true]) .opts{margin-top:12px}
+#editor{scroll-margin-bottom:12px}
+@media(max-width:850px){.lead{flex-wrap:wrap}#editor{padding:14px}.actions{flex-shrink:1}}
+@media(max-width:540px){.lead .actions{margin-top:12px}.lead .actions button{margin-top:0}#repair{margin:0}.opts{gap:6px}.edit-tools button{padding-inline:10px}.coords input{width:60px}}
+@media(max-width:365px){#brand{font-size:16px}header .micro{letter-spacing:0;font-size:9px}.tools time{font-size:10px;white-space:nowrap}#next,#prev,#speed{padding-inline:7px}.edit-tools .actions{gap:4px}.edit-tools button{font-size:12px;padding-inline:7px}footer{display:grid;gap:6px}}
 </style>
 <header><div id="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="#d6f787"><circle cx="16" cy="16" r="14"/><path d="M1 13q17 2 18-13M13 32q1-15 18-13" fill="none" stroke="#111a24" stroke-width="2.3"/></svg>CourtEdge</div><div class="micro">Motion analysis &nbsp; / &nbsp; 01</div></header>
-<main><div class="row lead"><div><h1>Rally review</h1><p id="desc"></p></div><button id="export">↓ &nbsp; Export CSV</button></div>
+<main><div class="row lead"><div><h1>Rally review</h1><p id="desc"></p></div>
+<div class="actions"><button id="exercise" hidden>Try a repair</button><button id="export">↓ &nbsp; Export CSV</button></div></div>
 <div class="grid"><section class="left">
 <div class="frame"><video id="film" playsinline muted preload="auto" src="data:video/mp4;base64,__VIDEO__"></video><canvas width="1280" height="720" id="paint"></canvas><div class="tag micro" id="kind"></div></div>
 <div class="controls"><div class="label"><small id="counter"></small><small id="readout"></small></div>
 <div id="ticks"><input type="range" min="0" value="0" aria-label="Video frame" id="scrub"></div>
 <div class="tools"><button id="play">Play</button><button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select><time id="clock"></time></div>
-<div class="line"></div><div class="opts"><label><input id="trail" checked type="checkbox">Ball trail</label><label><input id="ring" checked type="checkbox">Position</label><label id="ref"><input id="target" type="checkbox">Known center</label></div><p id="fallback" hidden>H.264 playback unavailable in this browser. Open the file in Safari or Chrome.</p></div></section>
+<div class="line"></div><div class="opts"><label><input id="trail" checked type="checkbox">Ball trail</label><label><input id="ring" checked type="checkbox">Position</label><label id="ref"><input id="target" type="checkbox">Known center</label>
+<button id="repair" aria-pressed="false" aria-controls="editor" disabled>Repair track</button></div>
+<p id="fallback" hidden>H.264 playback unavailable in this browser. Open the file in Safari or Chrome.</p></div>
+<div id="editor" hidden>
+  <p id="instruction" role="status"></p>
+  <div class="edit-tools">
+    <form class="coords" id="coords">
+      <label>X <input type="number" inputmode="numeric" id="editX" required min="0" max="1279"></label>
+      <label>Y <input type="number" inputmode="numeric" id="editY" required min="0" max="719"></label>
+      <button id="place">Place</button>
+    </form>
+    <div class="actions">
+      <button id="hideBall">Mark hidden</button><button id="restore">Restore frame</button><button id="undo">Undo</button>
+    </div>
+  </div>
+  <div class="edit-foot"><small id="changes" aria-live="polite"></small><small id="elapsed">Repair time 0:00</small></div>
+  <small>Changes apply to all methods. Export CSV before closing or reloading.</small>
+</div></section>
 <aside><h2>Tracking method</h2><select id="method" aria-label="Tracking method"><option value="1">Path + Kalman filter</option><option value="2">Path tracking</option><option value="3">Strongest spot</option></select><p id="explain"></p>
 <div class="line"></div><div class="row"><h2>Frame detail</h2><span id="now"></span></div>
 <div class="stat"><div><span>X position</span><strong id="x"></strong></div><div><span>Y position</span><strong id="y"></strong></div><div><span id="metric">Within 8 px</span><strong id="hit"></strong></div><div><span>Clip length</span><strong id="length"></strong></div></div>
-<div class="line"></div><h2>Tracking coverage</h2><div class="bar"><b id="obs"></b><i id="pred"></i></div><div class="key"><em></em>Observed<b id="a"></b><em style="background:#f1ad6b"></em>Estimated in gap<b id="b"></b><em style="background:#48555f"></em>No position<b id="c"></b></div>
+<div class="line"></div><h2>Original tracking coverage</h2><div class="bar"><b id="obs"></b><i id="pred"></i></div><div class="key"><em></em>Observed<b id="a"></b><em style="background:#f1ad6b"></em>Estimated in gap<b id="b"></b><em style="background:#48555f"></em>No position<b id="c"></b></div>
 <button id="jump">Next gap &nbsp; →</button></aside></div>
 <p class="note" id="note"></p>
-<footer><small>Space to play &nbsp; · &nbsp; ← → to step</small><small>Local replay &nbsp; / &nbsp; 1280 × 720</small></footer></main>
+<footer><small>Space to play &nbsp; · &nbsp; ← → to step</small><small id="sessionTime" hidden></small><small>Local replay &nbsp; / &nbsp; 1280 × 720</small></footer></main>
+<script>
+__EDIT_MODEL__
+</script>
 <script>
 const data=__PAYLOAD__, $=k=>document.getElementById(k), v=$('film'), ctx=$('paint').getContext('2d'), rows=data.rows, n=rows.length, fps=data.fps;
 let method=1,idx=0;
-const clip=i=>Math.max(0,Math.min(n-1,i)), curr=i=>rows[i][method], digits=i=>String(i).padStart(3,'0');
-$('desc').textContent=data.demo?'Six simulated shots. Switch methods to see how each tracker handles a disappearing ball.':'Local recording. Compare the three methods at the same instant.';
+const edits=createReviewEdits(rows,fps);
+const clip=i=>Math.max(0,Math.min(n-1,i)), curr=i=>edits.get(i,method), digits=i=>String(i).padStart(3,'0');
+$('desc').textContent=data.demo?'Follow the ball through a simulated rally. Find and fix a missed detection.':'Local recording. Compare the three methods at the same instant.';
 $('kind').textContent=(data.demo?'Synthetic':'Local video')+'  /  '+fps.toFixed(1)+' fps';
 $('ref').style.display=data.demo?'flex':'none';
 $('note').textContent=data.demo?'The ball is hidden on purpose in ten frames of the full six-shot demo. Accuracy counts visible frames only. Real footage is harder. On three recorded clips, the Kalman tracker was within eight pixels in 441 of 591 visible frames.':'Coverage measures how often the tracker returned a point. This recording has no reference labels, so it cannot establish accuracy.';
@@ -34,9 +72,12 @@ $('length').textContent=(n/fps).toFixed(1)+' s';
 function paint(i){
  idx=clip(i);const p=curr(idx),t=rows[idx][0];
  $('counter').textContent='FRAME '+digits(idx+1)+' / '+digits(n);
- $('readout').textContent=data.demo?(t&&p?'Offset '+Math.hypot(p[0]-t[0],p[1]-t[1]).toFixed(1)+' px':t?'No estimate':'Hidden'):'';
+ const changed=edits.has(idx);
+ const offset=data.demo?(t&&p?'Offset '+Math.hypot(p[0]-t[0],p[1]-t[1]).toFixed(1)+' px':t?'No estimate':'Hidden'):'';
+ $('readout').textContent=changed?(p?'Manual · '+p[0]+', '+p[1]:'Marked hidden'):offset;
  $('x').textContent=p?Math.round(p[0])+' px':'—';$('y').textContent=p?Math.round(p[1])+' px':'—';
- $('now').textContent=!p?'Searching':p[2]==='coast'?'Inferred':'Observed';$('now').style.color=!p?'#adbbc6':p[2]==='coast'?'#f1ad6b':'#9edbff';
+ $('now').textContent=changed?(p?'Manual':'Marked hidden'):!p?'Searching':p[2]==='coast'?'Inferred':'Observed';
+ $('now').style.color=changed?'#d6f787':!p?'#adbbc6':p[2]==='coast'?'#f1ad6b':'#9edbff';
  $('clock').textContent=(idx/fps).toFixed(2)+' / '+(n/fps).toFixed(2)+' s';
  $('scrub').value=idx;ctx.clearRect(0,0,1280,720);
  if($('trail').checked){
@@ -46,10 +87,10 @@ function paint(i){
    ctx.strokeStyle='rgba(151,215,255,'+(.9-(idx-j)*.055)+')';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
   }
  }
- if(p&&$('ring').checked){ctx.strokeStyle=p[2]==='coast'?'#ffc487':'#ceebff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p[0],p[1],19,0,2*Math.PI);ctx.stroke()}
+ if(p&&$('ring').checked){ctx.strokeStyle=changed?'#d6f787':p[2]==='coast'?'#ffc487':'#ceebff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p[0],p[1],19,0,2*Math.PI);ctx.stroke()}
  if(t&&$('target').checked){ctx.strokeStyle='#e2fc7d';ctx.lineWidth=2;ctx.strokeRect(t[0]-8,t[1]-8,16,16)}
 }
-function seek(i){v.pause();paint(i);v.currentTime=(idx+.2)/fps}
+function seek(i){v.pause();paint(i);v.currentTime=(idx+.2)/fps;refreshEditor()}
 function toggle(){if(!v.paused)v.pause();else{if(idx===n-1)seek(0);v.play().catch(()=>$('fallback').hidden=false)}}
 function track(){
  method=+$('method').value;
@@ -59,7 +100,7 @@ function track(){
  const a=rows.filter(r=>r[method]?.[2]==='observed').length,b=rows.filter(r=>r[method]?.[2]==='coast').length;
  $('a').textContent=a;$('b').textContent=b;$('c').textContent=n-a-b;
  $('obs').style.width=a/n*100+'%';$('pred').style.width=b/n*100+'%';
- $('metric').textContent=total?'Clip within 8 px':'Coverage';
+ $('metric').textContent=total?'Raw within 8 px':'Raw coverage';
  $('hit').textContent=(100*(total?hits/total:(a+b)/n)).toFixed(1)+'%';
  $('ticks').querySelectorAll('b').forEach(el=>el.remove());
  const bars=Math.min(300,n);
@@ -69,20 +110,23 @@ function track(){
   $('ticks').append(el);
  }
  $('jump').disabled=(a===n);$('jump').textContent=a===n?'No gaps':'Next gap  →';paint(idx);
+ markEdits();refreshEditor();
 }
-$('jump').onclick=()=>{for(let k=1;k<=n;k++){let j=(idx+k)%n;if(curr(j)?.[2]!=='observed'&&(j===0||curr(j-1)?.[2]==='observed')){seek(j);return}}};
+$('jump').onclick=()=>{for(let k=1;k<=n;k++){let j=(idx+k)%n;if(rows[j][method]?.[2]!=='observed'&&(j===0||rows[j-1][method]?.[2]==='observed')){seek(j);return}}};
 $('method').onchange=track;$('scrub').oninput=e=>seek(+e.target.value);
 $('play').onclick=toggle;$('prev').onclick=()=>seek(idx-1);$('next').onclick=()=>seek(idx+1);
 $('speed').onchange=e=>v.playbackRate=+e.target.value;
 for(let id of ['trail','ring','target'])$(id).onchange=()=>paint(idx);
-document.addEventListener('keydown',e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();toggle()}if(e.key==='ArrowRight')seek(idx+1);if(e.key==='ArrowLeft')seek(idx-1)});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight')seek(idx+1);
+ if(e.key==='ArrowLeft')seek(idx-1);
+});
 v.onplay=()=>{$('play').textContent='Pause'};v.onpause=()=>{$('play').textContent='Play'};v.onended=()=>paint(n-1);
 v.onerror=()=>$('fallback').hidden=false;
 function sync(_,meta){if(!v.paused)paint(Math.round(meta.mediaTime*fps));v.requestVideoFrameCallback(sync)}
 if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(sync);else v.ontimeupdate=()=>{if(!v.paused)paint(Math.floor(v.currentTime*fps))};
-$('export').onclick=()=>{
- const content=['frame,time_s,x_px,y_px,status',...rows.map((r,i)=>[i,(i/fps).toFixed(5),r[method]?.[0]??'',r[method]?.[1]??'',r[method]?.[2]??'missing'].join(','))].join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv'}));a.download='court-'+['','kalman','path','peak'][method]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
+__REPAIR_CONTROLS__
 track();v.onloadedmetadata=()=>seek(Math.min(25,n-1));if(v.readyState)seek(Math.min(25,n-1));
 </script></html>

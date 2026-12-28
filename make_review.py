@@ -10,6 +10,16 @@ from live_track import LiveTracker
 from practice_court import sample
 
 
+def assemble(payload, video):
+    """Keep local reviews self-contained, including the offline editor."""
+    root = Path(__file__).parent
+    html = (root / "review.html").read_text(encoding="utf-8")
+    html = html.replace("__EDIT_MODEL__", (root / "review_edits.js").read_text(encoding="utf-8"))
+    html = html.replace("__REPAIR_CONTROLS__", (root / "review_controls.js").read_text(encoding="utf-8"))
+    html = html.replace("__PAYLOAD__", json.dumps(payload, separators=(',', ':'), allow_nan=False))
+    return html.replace("__VIDEO__", b64encode(video).decode("ascii"))
+
+
 def render(destination, source=None, limit=900):
     if source and not source.is_file():
         raise ValueError("Select an existing, local video")
@@ -60,9 +70,7 @@ def render(destination, source=None, limit=900):
         if not rows:
             raise ValueError("No readable frames")
         payload = dict(demo=not bool(source),fps=fps,rows=rows)
-        html = Path(__file__).with_name("review.html").read_text()
-        html = html.replace("__PAYLOAD__",json.dumps(payload,separators=(',',':')))
-        html = html.replace("__VIDEO__",b64encode(clip.read_bytes()).decode())
+        html = assemble(payload, clip.read_bytes())
     destination.parent.mkdir(exist_ok=True,parents=True)
     with destination.open("x",encoding="utf-8") as file:
         file.write(html)
