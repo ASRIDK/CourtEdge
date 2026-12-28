@@ -1,0 +1,190 @@
+{
+  "v02": {
+    "totals": {
+      "contacts": {
+        "correct": 12,
+        "detected": 14,
+        "labeled": 15,
+        "extra": 2,
+        "precision": 0.8571,
+        "recall": 0.8
+      },
+      "bounces": {
+        "correct": 12,
+        "detected": 12,
+        "labeled": 15,
+        "extra": 0,
+        "precision": 1.0,
+        "recall": 0.8
+      }
+    },
+    "clips": {
+      "game2": {
+        "contacts": {
+          "correct": 5,
+          "labeled": 5,
+          "detected": 6,
+          "missedIntervals": [],
+          "extra": [
+            174
+          ]
+        },
+        "bounces": {
+          "correct": 4,
+          "labeled": 5,
+          "detected": 4,
+          "missedIntervals": [
+            [
+              8,
+              8
+            ]
+          ],
+          "extra": []
+        }
+      },
+      "game5": {
+        "contacts": {
+          "correct": 3,
+          "labeled": 4,
+          "detected": 4,
+          "missedIntervals": [
+            [
+              53,
+              53
+            ]
+          ],
+          "extra": [
+            31
+          ]
+        },
+        "bounces": {
+          "correct": 4,
+          "labeled": 4,
+          "detected": 4,
+          "missedIntervals": [],
+          "extra": []
+        }
+      },
+      "game7": {
+        "contacts": {
+          "correct": 4,
+          "labeled": 6,
+          "detected": 4,
+          "missedIntervals": [
+            [
+              28,
+              28
+            ],
+            [
+              103,
+              103
+            ]
+          ],
+          "extra": []
+        },
+        "bounces": {
+          "correct": 4,
+          "labeled": 6,
+          "detected": 4,
+          "missedIntervals": [
+            [
+              36,
+              36
+            ],
+            [
+              129,
+              129
+            ]
+          ],
+          "extra": []
+        }
+      }
+    }
+  },
+  "v03": {
+    "totals": {
+      "contacts": {
+        "correct": 14,
+        "detected": 16,
+        "labeled": 15,
+        "extra": 2,
+        "precision": 0.875,
+        "recall": 0.9333
+      },
+      "bounces": {
+        "correct": 14,
+        "detected": 15,
+        "labeled": 15,
+        "extra": 1,
+        "precision": 0.9333,
+        "recall": 0.9333
+      }
+    },
+    "clips": {
+      "game2": {
+        "contacts": {
+          "correct": 5,
+          "labeled": 5,
+          "detected": 6,
+          "missedIntervals": [],
+          "extra": [
+            174
+          ]
+        },
+        "bounces": {
+          "correct": 4,
+          "labeled": 5,
+          "detected": 4,
+          "missedIntervals": [
+            [
+              8,
+              8
+            ]
+          ],
+          "extra": []
+        }
+      },
+      "game5": {
+        "contacts": {
+          "correct": 4,
+          "labeled": 4,
+          "detected": 5,
+          "missedIntervals": [],
+          "extra": [
+            30
+          ]
+        },
+        "bounces": {
+          "correct": 4,
+          "labeled": 4,
+          "detected": 5,
+          "missedIntervals": [],
+          "extra": [
+            76
+          ]
+        }
+      },
+      "game7": {
+        "contacts": {
+          "correct": 5,
+          "labeled": 6,
+          "detected": 5,
+          "missedIntervals": [
+            [
+              103,
+              103
+            ]
+          ],
+          "extra": []
+        },
+        "bounces": {
+          "correct": 6,
+          "labeled": 6,
+          "detected": 6,
+          "missedIntervals": [],
+          "extra": []
+        }
+      }
+    }
+  }
+}

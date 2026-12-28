@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CourtEdge · Research loop</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#f2f5fa;color:#11233e;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;--line:#dee6f0;--blue:#2459d9}
+body,p,h1,h2,h3{margin:0}header{background:white;border-bottom:1px solid var(--line)}
+main,nav{width:min(1150px,93%);margin:auto}nav,.between,.title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:61px}nav b{font-size:20px;letter-spacing:-.7px}b em{color:var(--blue);font-style:normal}
+a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.title{margin:24px 0 18px;flex-wrap:wrap}h1{font-size:33px;letter-spacing:-1.1px;line-height:1.28}
+p,.bar,.between,footer{font-size:14px;color:#536783}p{margin-top:5px}
+.tag{font-size:13px;font-weight:600;color:#744513;background:#fff2da;border:1px solid #f2d6a8;padding:6px 12px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+article{padding:21px 23px}h2{font-size:19px;letter-spacing:-.48px}
+h3{font-weight:550;font-size:15px;line-height:1.35;color:#344968;margin:5px 0 20px}
+.bar{display:grid;align-items:center;grid-template-columns:144px 1fr 90px;gap:8px;margin:6px 0}
+.bar span:last-child{text-align:right;font-weight:600}.track{position:relative;background:#f2f5f9;height:12px;border-radius:3px}
+.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#aab8ca}
+.track i{display:block;position:absolute;top:0;height:100%;background:currentColor;border-radius:2px}
+.loss{color:#b3314a}.gain{color:#087a66}.total{border-top:1px solid var(--line);font-size:16px;font-weight:650;margin-top:12px;padding-top:10px;color:#11233e}
+strong{color:#11233e;font-size:18px}.strip{display:flex;gap:3px;margin:9px 0}
+.strip i{background:#e5eaf2;flex:1;height:24px;border-radius:3px}.strip .booked{background:#93b3f6}.strip .done{background:var(--blue)}
+.next{margin-top:20px;background:#edf3ff;color:#203e76;border-left:3px solid var(--blue);padding:10px 13px;border-radius:3px}
+.table{margin-top:16px}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;text-align:right;width:100%;white-space:nowrap}
+td,th{padding:11px 14px;border-bottom:1px solid #e8edf5}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+th{background:#f7f9fd;color:#536783;font-weight:580;font-size:12px}
+.selected{background:#eaf2ff;font-weight:650;box-shadow:inset 3px 0 var(--blue)}.selected td:nth-child(2){color:var(--blue)}
+summary{cursor:pointer;font-weight:600}footer{margin:18px 0 42px}footer a{margin-right:16px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.title{margin:17px 0}article{padding:17px}.bar{grid-template-columns:132px 1fr 82px;font-size:13px}h1{font-size:27px}.tag{font-size:12px}nav a{font-size:14px}}
+</style></head>
+<body><header><nav><b>Court<em>Edge</em></b><a href="Research.html#paper">← Back to replay</a></nav></header>
+<main><div class="title"><div><h1>Spread research</h1><p>Cycle $cycle · $mode · $stamp UTC</p></div>
+<span class="tag">Paper only · $status</span></div>
+<div class="grid">
+<section><article><h2>Future matches</h2>$batch<p class="next">$action</p></article></section>
+<section><article><h2>Historical check · $test matches</h2>$bars</article></section>
+</div>
+<section class="table"><article><h2>Rule comparison</h2>
+<p>$matches historical matches · $fit for training · $selection for selection · $test for checking · $purged overlapping windows excluded</p>
+<p>$note</p></article>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Selection</th><th>Net</th><th>Stress</th><th>Check fills</th><th>Unknown</th><th>Check net</th><th>Check stress</th></tr></thead>
+<tbody>$rows</tbody></table></div>
+<article><p>* An exit is missing. The number reserves the maximum modeled loss for that entry. A dash means no orders or no sample.</p>
+<details><summary>How the loop learns</summary>
+<p>Each cycle uses earlier matches to choose a rule in each spread, recent volume and price stability group. $contexts of 8 groups qualified. Selection requires at least eight filled minutes across three matches under both cost settings. Rules are ranked after removing their best match. The historical check can be revisited and is exploratory.</p>
+<p>$minutes priced minutes and $gaps gaps in the public Kalshi Challenger sample. Each match starts with five contracts per side and a separate $$10 loss budget. The stress run doubles queue size, entry delay and exit slippage and includes maker fees. The test video stays separate.</p>
+<p>Only future batches count toward validation. Both runs need at least 60 filled minutes in 15 or more of 30 registered matches, no unknown exits, a positive net after removing the best match and a passing match sign test. A pass stops collection for review. There is no live execution.</p>
+</details></article></section>
+<footer><a href="Execution.html">Execution risk ↗</a><a href="lab/latest.json">Cycle data ↗</a><a href="lab/state.json">Batch history ↗</a><a href="../LOOP.md">Method ↗</a></footer>
+</main></body></html>

@@ -1,0 +1,31 @@
+{
+  "title": "Vienna 2020",
+  "stage": "Quarterfinal",
+  "far": "Lorenzo Sonego",
+  "near": "Novak Djokovic",
+  "corners": [
+    [
+      0.29948,
+      0.28055
+    ],
+    [
+      0.69479,
+      0.27963
+    ],
+    [
+      0.8151,
+      0.79352
+    ],
+    [
+      0.18958,
+      0.79444
+    ]
+  ],
+  "source": "ATP Tennis TV · Sample via abdullahtarek/tennis_analysis",
+  "source_url": "https://github.com/abdullahtarek/tennis_analysis/tree/main/input_videos",
+  "sha256": "5f2584a2010864d5d8624c325d7f0571d48bd0756164657ef603dc8a97bab22d",
+  "hands": [
+    "R",
+    "R"
+  ]
+}

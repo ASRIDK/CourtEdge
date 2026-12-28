@@ -1,0 +1,6 @@
+{
+  "name": "courtedge",
+  "private": true,
+  "scripts": {"sync": "node sync.mjs"},
+  "dependencies": {"@neondatabase/serverless": "^1.0.2"}
+}

@@ -1,0 +1,297 @@
+{
+  "game1": {
+    "role": "Development",
+    "title": "Shanghai",
+    "clip": 1,
+    "frames": 207,
+    "radius": 8,
+    "tolerance": 2,
+    "visible": 202,
+    "predicted": 194,
+    "correct": 182,
+    "observed": 180,
+    "directCorrect": 172,
+    "hidden": 5,
+    "hiddenPredictions": 1,
+    "hiddenDirect": 0,
+    "medianPx": 2.98,
+    "p95Px": 8.1,
+    "contacts": {
+      "correct": 6,
+      "labeled": 6,
+      "detected": 6,
+      "missedIntervals": [],
+      "extra": []
+    },
+    "bounces": {
+      "correct": 5,
+      "labeled": 5,
+      "detected": 5,
+      "missedIntervals": [],
+      "extra": []
+    },
+    "review": [
+      0,
+      1,
+      2,
+      30,
+      73,
+      78,
+      79,
+      80,
+      83,
+      84,
+      85,
+      141,
+      178,
+      179,
+      186,
+      188,
+      190,
+      203,
+      204,
+      205,
+      206
+    ]
+  },
+  "game4": {
+    "role": "Development",
+    "title": "Clay court",
+    "clip": 3,
+    "frames": 112,
+    "radius": 8,
+    "tolerance": 2,
+    "visible": 112,
+    "predicted": 112,
+    "correct": 109,
+    "observed": 104,
+    "directCorrect": 104,
+    "hidden": 0,
+    "hiddenPredictions": 0,
+    "hiddenDirect": 0,
+    "medianPx": 2.06,
+    "p95Px": 3.33,
+    "contacts": {
+      "correct": 2,
+      "labeled": 3,
+      "detected": 2,
+      "missedIntervals": [
+        [
+          39,
+          39
+        ]
+      ],
+      "extra": []
+    },
+    "bounces": {
+      "correct": 1,
+      "labeled": 3,
+      "detected": 1,
+      "missedIntervals": [
+        [
+          29,
+          29
+        ],
+        [
+          76,
+          76
+        ]
+      ],
+      "extra": []
+    },
+    "review": [
+      28,
+      29,
+      30
+    ]
+  },
+  "game9": {
+    "role": "Development",
+    "title": "US Open",
+    "clip": 2,
+    "frames": 258,
+    "radius": 8,
+    "tolerance": 2,
+    "visible": 258,
+    "predicted": 251,
+    "correct": 221,
+    "observed": 220,
+    "directCorrect": 205,
+    "hidden": 0,
+    "hiddenPredictions": 0,
+    "hiddenDirect": 0,
+    "medianPx": 2.55,
+    "p95Px": 18.1,
+    "contacts": {
+      "correct": 4,
+      "labeled": 9,
+      "detected": 5,
+      "missedIntervals": [
+        [
+          2,
+          2
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          202,
+          202
+        ],
+        [
+          229,
+          229
+        ],
+        [
+          240,
+          240
+        ]
+      ],
+      "extra": [
+        196
+      ]
+    },
+    "bounces": {
+      "correct": 3,
+      "labeled": 7,
+      "detected": 3,
+      "missedIntervals": [
+        [
+          14,
+          14
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          71,
+          71
+        ],
+        [
+          248,
+          248
+        ]
+      ],
+      "extra": []
+    },
+    "review": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      23,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      69,
+      81,
+      84,
+      134,
+      205,
+      206,
+      207,
+      208,
+      209,
+      241,
+      242,
+      244
+    ]
+  },
+  "game3": {
+    "role": "Holdout",
+    "title": "Doha",
+    "clip": 1,
+    "frames": 177,
+    "radius": 8,
+    "tolerance": 2,
+    "visible": 177,
+    "predicted": 177,
+    "correct": 159,
+    "observed": 144,
+    "directCorrect": 139,
+    "hidden": 0,
+    "hiddenPredictions": 0,
+    "hiddenDirect": 0,
+    "medianPx": 4.0,
+    "p95Px": 16.54,
+    "contacts": {
+      "correct": 2,
+      "labeled": 5,
+      "detected": 2,
+      "missedIntervals": [
+        [
+          7,
+          7
+        ],
+        [
+          82,
+          82
+        ],
+        [
+          137,
+          137
+        ]
+      ],
+      "extra": []
+    },
+    "bounces": {
+      "correct": 1,
+      "labeled": 4,
+      "detected": 1,
+      "missedIntervals": [
+        [
+          20,
+          20
+        ],
+        [
+          106,
+          106
+        ],
+        [
+          160,
+          160
+        ]
+      ],
+      "extra": []
+    },
+    "review": [
+      7,
+      8,
+      12,
+      17,
+      19,
+      28,
+      30,
+      103,
+      117,
+      118,
+      119,
+      120,
+      127,
+      139,
+      140,
+      141,
+      142,
+      157
+    ]
+  }
+}

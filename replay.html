@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CourtEdge · Rally review</title>
+<style>
+*{box-sizing:border-box} :root{font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--ink:#11233e;--mid:#536680;--blue:#2459d9;--line:#dce4ef;--near:#46f6d7;--far:#ffa063;--ball:#edff63;color:var(--ink);background:#f2f5fa}
+body,h1,h2,p{margin:0}button,select{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0}button,.group,.brand,.heading,header,.bar,.layers,.identity,.sectionHead,.numbers,.teams,.info{display:flex;align-items:center}button{justify-content:center;gap:7px;transition:background .15s,box-shadow .15s}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4986ff;outline-offset:3px}button:hover{background:#e8eef8}button:disabled{opacity:.42;cursor:default}svg{display:block;flex-shrink:0}header{background:#fff;border-bottom:1px solid var(--line);height:68px}.wrap{width:min(1350px,93%);margin:auto}.bar,.sectionHead,.heading,.numbers{justify-content:space-between}.brand{gap:9px;font-weight:850;font-style:italic;letter-spacing:-1.1px;font-size:23px}.brand span{font-size:14px;letter-spacing:0;border-left:1px solid #d5deea;margin-left:12px;padding:4px 0 4px 20px;font-weight:500;color:var(--mid);font-style:normal}.group{gap:10px}.utility{font-weight:550;font-size:14px;padding:10px 14px;border-radius:9px}.dark{background:var(--ink);color:white}.dark:hover{background:#23416d}.heading{margin:26px 0 20px;gap:12px}h1{font-size:clamp(24px,2.4vw,36px);letter-spacing:-1.3px;font-weight:725;line-height:1.13}h1 span{font-size:.67em;color:#7789a2;font-weight:500;letter-spacing:-.4px;margin:0 .2em}.info{gap:9px;color:var(--mid);font-size:14px;font-weight:550}.info b{background:#aab8cc;width:4px;height:4px;border-radius:50%}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,24vw,362px);gap:18px}
+.monitor,.map{border-radius:16px;box-shadow:0 3px 8px #11233d0c,0 0 0 1px #16254a0a;overflow:hidden}
+.monitor{background:#0e203a;color:white;display:flex;flex-direction:column}
+.film{position:relative;cursor:pointer;background:#0a1c31}.film video{width:100%;display:block}.film canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#alert{position:absolute;top:3%;right:2%;font-weight:600;background:#111e33d9;border-radius:7px;padding:6px 10px;font-size:12px}
+#alert:empty{display:none}.controls{padding:10px 18px 9px}.transport{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-weight:500;font-size:13px}.transport button,.transport select{color:#fff;border-radius:8px;min-width:32px;height:32px}.transport button:hover,.transport select:hover{background:#ffffff24}.transport #play{background:#f8fafc;color:var(--ink);width:35px;height:35px;border-radius:50%}#play:hover{background:var(--near)}.transport .flex{margin-left:auto}#time{color:#a7bad4}.frame{color:#b4c6de}.transport select{background:#ffffff12;padding:0 5px}
+.timeline{position:relative;height:22px;display:flex;align-items:center;margin-bottom:3px}input{width:100%;height:5px;border-radius:4px;appearance:none;-webkit-appearance:none;cursor:pointer;background:#436080;margin:0}input::-webkit-slider-thumb{height:13px;width:13px;border-radius:50%;background:white;-webkit-appearance:none;box-shadow:0 0 0 2px #17284b44}input::-moz-range-thumb{border:0;background:#fff}.marker{position:absolute;pointer-events:none;width:7px;height:7px;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 1px #11233d68}
+.layers{background:white;color:var(--ink);font-weight:570;gap:10px;padding:12px 18px;font-size:13px;flex:1}.layers>span{color:var(--mid);margin-right:4px}.layers button{color:var(--mid);border:1px solid #cfdbe8;border-radius:18px;padding:7px 12px}.layers button[aria-pressed=true]{color:#1b50bb;background:#ebf2ff;border-color:#c3d8ff}.layers button[aria-pressed=false] svg{opacity:.4}
+.map{background:#fff;display:flex;flex-direction:column}.map .sectionHead{padding:16px 18px 12px}h2{font-size:19px;font-weight:680;letter-spacing:-.55px}.map .sectionHead span{font-size:12px;color:var(--mid)}.court{margin:0 12px;flex:1;min-height:290px;background:radial-gradient(ellipse at 50% 43%,#28558e,#173968);border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden}.court svg{position:absolute;width:100%;height:100%}.court text{font:600 10px -apple-system,Arial}.numbers{padding:13px 18px 10px;color:var(--mid);font-size:12px;font-weight:520}.teams{gap:8px;margin:0 18px;padding:0 0 12px;font-weight:580;font-size:14px}.teams:last-child{padding-bottom:17px}.teams b{margin-left:auto;font-size:17px;letter-spacing:-.45px;font-variant-numeric:tabular-nums}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--col);box-shadow:inset 0 0 0 1px #182f4a1f}
+#seq{margin:25px 0 14px;gap:15px}#seq h2{font-size:22px}#seq p{font-size:13px;color:var(--mid)}.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.shot{display:block;overflow:hidden;background:white;border-radius:12px;box-shadow:0 0 0 1px #dce5ef;text-align:left}.shot:hover{background:#fff;box-shadow:0 0 0 2px #97b3ef}.shot[aria-current=true]{box-shadow:0 0 0 2.5px var(--blue)}.photo{position:relative;background:#264b7c}.photo img{width:100%;aspect-ratio:2.35;object-fit:cover;display:block}.photo span{position:absolute;top:8px;left:8px;border-radius:6px;color:white;font-size:12px;font-weight:650;background:#0f223ee0;padding:4px 7px}.photo time{position:absolute;bottom:7px;right:7px;color:white;font-size:12px;background:#0e1e35d9;padding:3px 6px;border-radius:5px;font-variant-numeric:tabular-nums}.identity{gap:7px;font-size:15px;font-weight:650;margin:12px 12px 6px}.target{margin:0 12px 13px;color:var(--mid);font-size:13px;line-height:1.35}.source{font-size:12px;margin:20px auto 28px;color:var(--mid);line-height:1.6}.source a{color:inherit}.source span{display:inline-block}
+dialog{max-width:min(500px,92vw);border:0;border-radius:18px;padding:24px;color:var(--ink);box-shadow:0 20px 70px #0e234533}dialog::backdrop{background:#00153488}dialog p{margin:15px 0 0;font-size:14px;line-height:1.52;color:#455873}dialog button{width:28px;height:28px;border-radius:6px}dialog strong{color:var(--ink)}.monitor:fullscreen{justify-content:center}.monitor:fullscreen video{max-height:calc(100vh - 152px);object-fit:contain}.monitor:fullscreen canvas{object-fit:contain}.monitor:fullscreen .layers{flex:0}
+@media(min-width:1650px){.wrap{width:min(1460px,90%)}}
+@media(max-width:1010px){.workspace{grid-template-columns:minmax(0,1fr) 248px;gap:12px}.court{min-height:235px}.layers{gap:6px;padding:10px}.layers button{padding:6px 8px}.transport{gap:6px}.teams{margin:0 12px}.map .sectionHead{padding:12px}.numbers{padding:11px 12px 9px}.shot .identity{margin:10px 9px 5px}.target{margin:0 9px 10px;font-size:12px}.strip{gap:9px}.wrap{width:95%}}
+@media(max-width:820px){.heading{align-items:flex-start;flex-direction:column;margin:18px 0 15px;gap:7px}.info{font-size:13px}.workspace{grid-template-columns:1fr}.wrap{width:93%}.map{display:grid;grid-template-columns:44% 56%;grid-template-rows:1fr auto auto auto 1fr}.court{grid-area:1/1/6/2;margin:10px;min-height:247px}.map .sectionHead{align-self:end;flex-wrap:wrap;gap:7px}.map .sectionHead span{display:none}.teams{flex-wrap:wrap;gap:5px}.teams b{font-size:15px}.brand span,.layers>span{display:none}.strip{grid-template-columns:repeat(5,minmax(155px,1fr));overflow:auto;padding:5px 4px 12px;margin:-4px}.utility{padding:8px;font-size:13px}header{height:59px}.layers{justify-content:center;gap:8px}.transport{gap:10px}.map h2{font-size:17px}.group{gap:6px}.controls{padding:6px 12px 10px}}
+@media(max-width:560px){.utility span,.frame,.layers svg{display:none}.utility{padding:9px}.transport{gap:4px;font-size:12px}.transport button,.transport select{min-width:27px}.layers{gap:7px;font-size:12px}.layers button{padding:7px 10px}.brand{font-size:20px}.brand svg{width:30px}h1{font-size:clamp(18px,5.25vw,27px);letter-spacing:-.7px}#seq p{font-size:12px}#seq h2{font-size:18px}.transport #play{width:30px;height:30px}.teams{font-size:13px}.teams b{font-size:14px}.numbers{font-size:11px}.map .teams{padding-bottom:18px}#alert{font-size:10px}}
+
+[hidden]{display:none!important}
+#clips{font-weight:550;font-size:14px;color:#1b50bb;padding:7px 8px;background:#eff4ff;border:1px solid #d3e2f9;border-radius:8px}
+#review{background:white;border-radius:14px;margin-top:16px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 0 0 1px #16254a0a}
+.readout{display:grid;gap:5px;font-size:13px;font-weight:510;color:#536680}
+.readout strong{font-size:17px;font-weight:680;letter-spacing:-.35px;color:var(--ink);font-variant-numeric:tabular-nums}
+.readout:first-child{min-width:145px}#miss{background:#e8efff;color:#1443ae}#miss:hover{background:#d7e4ff}
+#reference:before{content:'+';color:#bf1b7c;font-weight:700;font-size:18px;line-height:11px}
+#reference[aria-pressed=true]{color:#932269;background:#fff0f8;border-color:#ffc5e4}
+#review [data-error=true]{color:#b03127}
+#comparison{margin-top:7px;font-size:13px;color:var(--mid);line-height:1.55}
+@media(min-width:821px){.strip{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.shot{max-width:320px}.strip:has(.shot:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,300px))}}
+@media(max-width:960px){#review{display:grid;grid-template-columns:repeat(3,1fr)}.layers{flex-wrap:wrap}.layers>span{display:none}}
+@media(max-width:660px){#review{grid-template-columns:repeat(2,1fr);gap:17px;padding:14px}.readout:first-child{min-width:0}.readout strong{font-size:15px}.readout{font-size:12px}.group{gap:4px}#clips{max-width:112px;font-size:12px}#miss{padding:9px;font-size:13px}.layers{gap:5px}.layers button{font-size:11px;padding:6px 8px}.info{font-size:12px}}
+@media(max-width:380px){.brand{font-size:17px;gap:4px}.brand svg{width:24px}#clips{max-width:90px}}
+.reviewEvent{color:#144fb6;text-decoration:underline;text-decoration-color:#adc9f5;text-underline-offset:4px;text-decoration-thickness:1px}
+.reviewEvent:hover{background:#e8efff}
+.layers{flex-wrap:wrap}
+.map .sectionHead #fit{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 6px;border-radius:6px;color:#2459ba;font-weight:600;background:#eff4ff}
+#fit:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.map .sectionHead #fit.warn,#fitWarning{background:#fff2dc;color:#87500c}
+#fitWarning{margin-top:12px;padding:10px 15px;border-radius:9px;font-size:14px;line-height:1.45}
+.shot{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0}
+.identity{flex-wrap:wrap;gap:5px}.identity .dot{margin-right:2px}.identity span.kind{margin-left:auto;font-size:12px;color:#2856b4;font-weight:600}
+.target{font-size:13px;margin-bottom:12px}.target span{display:block;color:var(--ink);font-weight:550;margin-bottom:3px}
+.shotDetail{display:flex;align-items:center;gap:24px;padding:14px 18px;background:#fff;margin-top:14px;border:1px solid var(--line);border-radius:11px}
+.shotDetail .readout:first-child{flex:1}
+.shotDetail .readout{line-height:1.35;gap:2px}
+.shotDetail .readout strong{font-size:16px}
+.shotDetail button{background:#edf3ff;color:#1746ac;font-size:13px;padding:8px 13px;border-radius:7px;font-weight:600}
+.shotDetail button:hover{background:#dce7ff}
+#patterns{margin-top:13px;color:var(--mid);font-size:13px;line-height:1.55}
+#patterns strong{color:var(--ink)}
+@media(max-width:1120px){.layers>span{display:none}.layers{gap:7px;padding:10px}.layers button{padding:7px 9px}}
+@media(max-width:820px){.strip{display:flex}.shot{flex:0 0 185px;scroll-snap-align:start}.shotDetail{flex-wrap:wrap;gap:12px}.shotDetail .readout:first-child{flex-basis:100%}.shotDetail .group{margin-left:auto}.map .sectionHead #fit{font-size:11px}}
+@media(max-width:560px){.shotDetail .group{margin-left:0}.shotDetail .readout{width:100%}.shotDetail{padding:12px}.shotDetail button{font-size:12px}.layers{gap:5px}.layers button{padding:6px 7px}#seq p{text-align:right;max-width:45%}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#184dd1"/><path d="M2 14Q23 19 29 3M11 37Q16 21 38 26" stroke="#fff" stroke-width="3" fill="none"/><circle cx="30" cy="29" r="9" stroke="#fff" stroke-width="2" fill="#ccf260"/></svg>CourtEdge<span>Rally review</span></div>
+<div class="group"><select id="clips" aria-label="Switch rally" hidden></select><button id="how" class="utility" aria-label="Measurement notes" data-icon="info"><span>How to read this</span></button><button id="export" class="utility dark" aria-label="Export tracking data" data-icon="down"><span>Export data</span></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1 id="players"></h1><div class="info" id="event"></div></div>
+<div class="workspace">
+<section class="monitor" id="monitor" aria-label="Match footage">
+<div class="film" id="film"><video id="video" playsinline muted preload="auto" src="data:video/mp4;base64,@@VIDEO@@"></video><canvas id="overlay"></canvas><div id="alert"></div></div>
+<div class="controls">
+<div class="timeline" id="timeline"><input id="seek" type="range" min="0" value="0" step="1" aria-label="Frame"></div>
+<div class="transport">
+<button id="play" title="Play or pause (space)" aria-label="Play" data-icon="play"></button>
+<button id="prev" title="Previous frame (←)" aria-label="Previous frame" data-icon="prev"></button>
+<button id="next" title="Next frame (→)" aria-label="Next frame" data-icon="next"></button>
+<div><span id="stamp"></span> <span id="time"></span></div><div class="flex"></div>
+<span id="frame" class="frame"></span>
+<select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select>
+<button id="expand" title="Full screen" aria-label="Full screen" data-icon="full"></button>
+</div></div>
+<div class="layers"><span>Overlays</span>
+<button aria-pressed="true" data-icon="ball" id="ball">Ball trail</button>
+<button aria-pressed="true" data-icon="pose" id="pose">Pose</button>
+<button aria-pressed="true" data-icon="path" id="paths">Movement</button>
+<button aria-pressed="false" data-icon="court" id="lines">Court lines</button>
+<button id="reference" aria-pressed="true" hidden>Reference</button>
+</div></section>
+<aside class="map">
+<div class="sectionHead"><h2>Court map</h2><button id="fit" aria-label="Inspect court fit"></button></div>
+<div class="court"><svg viewBox="-110 -188 220 376" id="map" role="img" aria-label="Player paths and numbered estimated shot landings">
+<g transform="scale(11)" stroke="#d3e1ff" stroke-width=".104" fill="none">
+<rect x="-5.485" y="-11.885" width="10.97" height="23.77" fill="#396aab"/>
+<rect x="-4.115" y="-11.885" width="8.23" height="23.77" fill="#4275b9"/>
+<path d="M-4.115 -6.4H4.115M-4.115 6.4H4.115M0 -6.4V6.4M0 -11.885v.36M0 11.885v-.36"/>
+<path d="M-6.1 0H6.1" stroke="#132f58" stroke-width=".32"/><path d="M-6.1 -.13H6.1" stroke="white" stroke-width=".16"/></g>
+<g id="motion"></g><g id="chord"></g><g id="dots"></g></svg></div>
+<div class="numbers"><span>Player</span><span>Clip distance</span></div>
+<div id="far" class="teams"></div><div id="near" class="teams"></div>
+</aside>
+</div>
+<p id="fitWarning" hidden>Court lines only partly match this view. Check the overlay before using distances. Direction and pace estimates are withheld.</p>
+<section id="review" aria-label="Comparison with TrackNet" hidden>
+<div class="readout"><span id="qualityTitle">Within 8 px</span><strong id="quality"></strong></div>
+<div class="readout"><span>Frame error</span><strong id="errorNow"></strong></div>
+<div class="readout"><span>Median error</span><strong id="median"></strong></div>
+<div class="readout"><span>Contacts matched</span><strong id="matches"></strong></div>
+<div class="readout"><span>Bounces matched</span><strong id="landings"></strong></div>
+<button id="miss" class="utility">Next mismatch →</button>
+</section>
+<p id="comparison" hidden></p>
+<section><div class="sectionHead" id="seq"><h2>Shot sequence</h2><p>Estimated strokes · Select a shot to inspect</p></div>
+<div class="strip" id="shots"></div>
+<div class="shotDetail" id="detail" hidden>
+<div class="readout"><strong id="stroke"></strong><span id="cue"></span></div>
+<div class="readout"><strong id="pace"></strong><span id="timing"></span></div>
+<div class="group"><button id="prep" title="Go back up to a quarter second before contact">Wind-up</button><button id="hit">Contact</button><button id="bounce">Bounce</button></div>
+</div>
+<p id="patterns"></p>
+</section>
+<p class="source" id="foot"></p>
+</main>
+<dialog id="notes"><div class="sectionHead"><h2>Reading this rally</h2><button id="close" aria-label="Close notes" data-icon="close"></button></div>
+<p id="summary"></p><p id="scoring" hidden></p>
+<p><strong>Ball trail.</strong> Yellow tracks detections in the camera image. Dashed segments and a hollow marker indicate interpolation through a short gap. A longer gap stays blank. This view cannot measure the ball’s true 3D speed.</p>
+<p id="calibration"></p>
+<p><strong>Player motion.</strong> The map projects approximate foot positions onto the court. Brighter lines show movement so far. Distances cover the whole clip and depend on smoothing and perspective.</p>
+<p><strong>Strokes.</strong> We infer contacts from ball motion near a player. An early overhead suggests a serve. Forehand and backhand use the ball’s position relative to the torso and the supplied playing hand. Unusual body angles, volleys and tracking gaps can mislead these rules.</p>
+<p><strong>Placement.</strong> Dots mark likely bounces, numbered by shot and colored by hitter. Open rings lack a paired contact. The dashed line connects estimated endpoints. Left and right follow the camera. Crosscourt means a shot from one side toward the opposite outer third. Treat positions near lines with care.</p>
+<p><strong>Experimental pace.</strong> Average horizontal displacement from estimated contact to bounce divided by elapsed time. The range varies distance by ±1.5 m and each endpoint by ±1 frame. It assumes the encoded frame rate and the hitter’s depth at contact. This is a sensitivity check, with no radar validation or statistical coverage guarantee.</p>
+<p><strong>Controls.</strong> Space plays or pauses. Use the arrow keys to step one frame at a time. Export saves the frame data and calibration as JSON.</p></dialog>
+<script type="application/json" id="result">@@RESULT@@</script>
+<script>
+const data=JSON.parse(document.getElementById('result').textContent), crops=@@CROPS@@;
+</script>
+<script>@@SCRIPT@@</script>
+</body></html>

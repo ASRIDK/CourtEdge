@@ -1,0 +1,52 @@
+{
+  "clips": 592,
+  "threshold": 13.35,
+  "test": {
+    "tp": 294,
+    "fp": 214,
+    "tn": 320,
+    "fn": 197,
+    "matches": [
+      "2019-usopen-2301",
+      "2019-wimbledon-2701"
+    ],
+    "usable": 1025,
+    "total": 1805
+  },
+  "train": {
+    "tp": 595,
+    "fp": 647,
+    "tn": 722,
+    "fn": 361,
+    "matches": [
+      "2015-wimbledon-2501",
+      "2017-usopen-1209",
+      "2019-wimbledon-1224",
+      "2019-wimbledon-2314",
+      "2020-usopen-1701",
+      "2021-usopen-1148",
+      "2021-usopen-1601",
+      "2021-usopen-1701"
+    ],
+    "usable": 2325,
+    "total": 3961
+  },
+  "valid": {
+    "tp": 161,
+    "fp": 196,
+    "tn": 192,
+    "fn": 106,
+    "matches": [
+      "2015-wimbledon-2501",
+      "2017-usopen-1209",
+      "2019-wimbledon-1224",
+      "2019-wimbledon-2314",
+      "2020-usopen-1701",
+      "2021-usopen-1148",
+      "2021-usopen-1601",
+      "2021-usopen-1701"
+    ],
+    "usable": 655,
+    "total": 1182
+  }
+}
