@@ -15,6 +15,7 @@ def assemble(payload, video):
     root = Path(__file__).parent
     html = (root / "review.html").read_text(encoding="utf-8")
     html = html.replace("__EDIT_MODEL__", (root / "review_edits.js").read_text(encoding="utf-8"))
+    html = html.replace("__REVIEW_FLAGS__", (root / "review_flags.js").read_text(encoding="utf-8"))
     html = html.replace("__REPAIR_CONTROLS__", (root / "review_controls.js").read_text(encoding="utf-8"))
     html = html.replace("__PAYLOAD__", json.dumps(payload, separators=(',', ':'), allow_nan=False))
     return html.replace("__VIDEO__", b64encode(video).decode("ascii"))

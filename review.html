@@ -7,7 +7,7 @@
 @media(max-width:540px){main,header{width:94%}#brand{font-size:18px}.micro{font-size:10px}.lead{display:block;margin:20px 0 14px}.lead button{margin-top:13px}.tools{gap:5px}.tools time{font-size:11px}#play{min-width:61px}#next,#prev,select,#play{padding-inline:9px}.tag{left:10px;top:8px}.stat{grid-template-columns:1fr 1fr}.stat strong{font-size:20px}.label small{font-size:10px}footer{display:block}.frame .tag{font-size:9px}#ticks{height:16px}.opts{gap:9px}.controls{padding:14px 12px}}
 .actions,.edit-tools,.coords,.edit-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .actions{flex-shrink:0}.actions button{margin:0}#exercise{color:#d6f787}
-.opts{gap:10px}#repair{margin-left:auto}#repair[aria-pressed=true],#place{background:#d6f787;color:#111c1a;border-color:#d6f787}
+.opts{gap:10px}.opts .actions{margin-left:auto}#repair[aria-pressed=true],#place{background:#d6f787;color:#111c1a;border-color:#d6f787}
 button:disabled{opacity:.48;cursor:default;border-color:#36424b}
 #editor{border-top:1px solid #354048;padding:16px 20px;background:#10171d}
 .edit-tools{justify-content:space-between;margin:12px 0}.coords label{font:12px Menlo,monospace;color:#bfd0de}
@@ -19,7 +19,7 @@ button:disabled{opacity:.48;cursor:default;border-color:#36424b}
 .left:has(#repair[aria-pressed=true]) .opts{margin-top:12px}
 #editor{scroll-margin-bottom:12px}
 @media(max-width:850px){.lead{flex-wrap:wrap}#editor{padding:14px}.actions{flex-shrink:1}}
-@media(max-width:540px){.lead .actions{margin-top:12px}.lead .actions button{margin-top:0}#repair{margin:0}.opts{gap:6px}.edit-tools button{padding-inline:10px}.coords input{width:60px}}
+@media(max-width:540px){.lead .actions{margin-top:12px}.lead .actions button{margin-top:0}.opts .actions{margin:4px 0 0}.opts{gap:6px}.edit-tools button{padding-inline:10px}.coords input{width:60px}}
 @media(max-width:365px){#brand{font-size:16px}header .micro{letter-spacing:0;font-size:9px}.tools time{font-size:10px;white-space:nowrap}#next,#prev,#speed{padding-inline:7px}.edit-tools .actions{gap:4px}.edit-tools button{font-size:12px;padding-inline:7px}footer{display:grid;gap:6px}}
 </style>
 <header><div id="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="#d6f787"><circle cx="16" cy="16" r="14"/><path d="M1 13q17 2 18-13M13 32q1-15 18-13" fill="none" stroke="#111a24" stroke-width="2.3"/></svg>CourtEdge</div><div class="micro">Motion analysis &nbsp; / &nbsp; 01</div></header>
@@ -31,9 +31,11 @@ button:disabled{opacity:.48;cursor:default;border-color:#36424b}
 <div id="ticks"><input type="range" min="0" value="0" aria-label="Video frame" id="scrub"></div>
 <div class="tools"><button id="play">Play</button><button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select><time id="clock"></time></div>
 <div class="line"></div><div class="opts"><label><input id="trail" checked type="checkbox">Ball trail</label><label><input id="ring" checked type="checkbox">Position</label><label id="ref"><input id="target" type="checkbox">Known center</label>
-<button id="repair" aria-pressed="false" aria-controls="editor" disabled>Repair track</button></div>
+<div class="actions"><button id="flagNext" disabled>Next flag</button>
+<button id="repair" aria-pressed="false" aria-controls="editor" disabled>Repair track</button></div></div>
 <p id="fallback" hidden>H.264 playback unavailable in this browser. Open the file in Safari or Chrome.</p></div>
 <div id="editor" hidden>
+  <small id="reason"></small>
   <p id="instruction" role="status"></p>
   <div class="edit-tools">
     <form class="coords" id="coords">
@@ -57,6 +59,7 @@ button:disabled{opacity:.48;cursor:default;border-color:#36424b}
 <footer><small>Space to play &nbsp; · &nbsp; ← → to step</small><small id="sessionTime" hidden></small><small>Local replay &nbsp; / &nbsp; 1280 × 720</small></footer></main>
 <script>
 __EDIT_MODEL__
+__REVIEW_FLAGS__
 </script>
 <script>
 const data=__PAYLOAD__, $=k=>document.getElementById(k), v=$('film'), ctx=$('paint').getContext('2d'), rows=data.rows, n=rows.length, fps=data.fps;
@@ -110,6 +113,7 @@ function track(){
   $('ticks').append(el);
  }
  $('jump').disabled=(a===n);$('jump').textContent=a===n?'No gaps':'Next gap  →';paint(idx);
+ flags=reviewFlags(rows,method);
  markEdits();refreshEditor();
 }
 $('jump').onclick=()=>{for(let k=1;k<=n;k++){let j=(idx+k)%n;if(rows[j][method]?.[2]!=='observed'&&(j===0||rows[j-1][method]?.[2]==='observed')){seek(j);return}}};

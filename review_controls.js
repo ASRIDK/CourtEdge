@@ -2,6 +2,7 @@
 // before accepting a position, even on a sequence of rapid scrubs.
 const surface = document.querySelector('.frame');
 let repairing = false, exercise = false;
+let flags = [];
 let elapsed = 0, started = null, timer;
 
 function showTime() {
@@ -53,12 +54,20 @@ function guide() {
 
 function refreshEditor() {
   $('repair').disabled = $('exercise').disabled = !!v.error || v.readyState < 1;
+  $('flagNext').disabled = !flags.length || $('repair').disabled;
+  $('flagNext').textContent = flags.length ? 'Next flag (' + flags.length + ')' : 'No flags';
   const enabled = ready();
   surface.classList.toggle('ready', enabled);
   if (!repairing) return;
   for (const id of ['editX','editY','place','hideBall']) $(id).disabled = !enabled;
   $('restore').disabled = !enabled || !edits.has(idx);
   $('undo').disabled = !enabled || !edits.canUndo();
+  const index = flags.findIndex(flag => flag.frame === idx);
+  const reasons = {missing: 'No estimate', coast: 'Inferred position',
+    disagreement: 'Trackers differ by more than 16 px'};
+  $('reason').hidden = index < 0;
+  $('reason').textContent = index < 0 ? '' :
+    'Raw flag ' + (index + 1) + '/' + flags.length + ' · ' + reasons[flags[index].reason];
   $('instruction').textContent = guide();
   const point = curr(idx);
   $('editX').value = point ? Math.round(point[0]) : '';
@@ -78,7 +87,7 @@ function markEdits() {
   $('export').textContent = count ? '↓  Reviewed CSV (' + count + ')' : '↓  Export CSV';
 }
 
-function setRepair(active, drill = false) {
+function setRepair(active, frame = idx, drill = false) {
   repairing = active;
   exercise = drill;
   $('repair').setAttribute('aria-pressed', String(active));
@@ -86,7 +95,7 @@ function setRepair(active, drill = false) {
   $('editor').hidden = !active;
   updateTimer();
   if (active) {
-    seek(drill ? 91 : idx);
+    seek(frame);
     $('editor').scrollIntoView({block:'nearest'});
   } else {
     refreshEditor();
@@ -106,11 +115,15 @@ function placePoint(x, y) {
 }
 
 $('repair').onclick = () => setRepair(!repairing);
+$('flagNext').onclick = () => {
+  const flag = flags.find(item => item.frame > idx) || flags[0];
+  if (flag) setRepair(true, flag.frame);
+};
 $('exercise').hidden = !(data.demo && n >= 93);
 $('exercise').onclick = () => {
   $('method').value = '1';
   track();
-  setRepair(true, true);
+  setRepair(true, 91, true);
 };
 $('method').addEventListener('change', () => {
   exercise = false;

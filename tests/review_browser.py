@@ -84,6 +84,21 @@ def exercise(page, width):
     assert raw == download(page, 'court-kalman.csv')
     assert page.evaluate('JSON.stringify(rows)') == snapshot
 
+    # Both raw points here say observed. Only the second is flagged.
+    page.locator('#flagNext').click()
+    paused(page)
+    assert '093 / 252' in page.locator('#counter').inner_text()
+    assert '16 px' in page.locator('#reason').inner_text()
+    assert '23' in page.locator('#flagNext').inner_text()
+    page.locator('#method').select_option('3')
+    assert '22' in page.locator('#flagNext').inner_text()
+    page.evaluate('seek(251)')
+    paused(page)
+    page.locator('#flagNext').click()
+    paused(page)
+    assert '001 / 252' in page.locator('#counter').inner_text()
+    assert 'No estimate' in page.locator('#reason').inner_text()
+
     page.locator('#play').click()
     page.wait_for_function('!document.querySelector("#film").paused')
     page.wait_for_selector('#editor', state='hidden')
