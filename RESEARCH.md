@@ -1,5 +1,7 @@
 # CourtEdge · Tennis vision and market research 0.11
 
+This is the original research log. Links under `output/` refer to locally generated reports. Recordings, account configuration, trained models and databases are excluded from the repository. No existing jobs or services are installed by a checkout. See the [current guide](README.md) for a self-contained synthetic demo.
+
 ## Execution risk
 
 **[Open the order book replay](output/Execution.html)** · **[Method and controls](EXECUTION.md)** · **[Forecasts](output/risk/history.json)** · **[Recorded exit tests](output/risk/depth.json)**
@@ -285,7 +287,7 @@ This is a small test. The annotations assess ball position and event timing. The
 
 ### Rebuild the comparison
 
-The local MP4 and CSV files are already prepared. To restore them from the mirror's tennis.zip, run `python3 prepare_samples.py /path/to/tennis.zip`. [The sample list](prepare_samples.py) gives game and clip numbers. Re-run inference after changing inputs.
+The local MP4 and CSV files are excluded. To restore them from the mirror’s tennis.zip, run `python3 prepare_samples.py /path/to/tennis.zip`. [The sample list](prepare_samples.py) gives game and clip numbers. Re-run inference after changing inputs.
 
 ```sh
 for game in game1 game4 game9 game3 game2 game5 game7

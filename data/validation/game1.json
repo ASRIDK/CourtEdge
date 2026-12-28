@@ -1,0 +1,30 @@
+{
+  "title": "Shanghai",
+  "stage": "TrackNet · Game 1, clip 1",
+  "far": "Roger Federer",
+  "near": "Novak Djokovic",
+  "corners": [
+    [
+      0.3275,
+      0.2311111111111111
+    ],
+    [
+      0.675,
+      0.2288888888888889
+    ],
+    [
+      0.84875,
+      0.7355555555555555
+    ],
+    [
+      0.15125,
+      0.7422222222222222
+    ]
+  ],
+  "source": "TrackNet tennis dataset · Huang et al.",
+  "source_url": "https://arxiv.org/abs/1907.03698",
+  "hands": [
+    "R",
+    "R"
+  ]
+}

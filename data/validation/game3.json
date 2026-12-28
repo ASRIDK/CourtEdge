@@ -1,0 +1,30 @@
+{
+  "title": "Doha",
+  "stage": "TrackNet · Game 3, clip 1",
+  "far": "Novak Djokovic",
+  "near": "Andy Murray",
+  "corners": [
+    [
+      0.33,
+      0.23555555555555555
+    ],
+    [
+      0.66,
+      0.2311111111111111
+    ],
+    [
+      0.8575,
+      0.7444444444444445
+    ],
+    [
+      0.135,
+      0.7488888888888889
+    ]
+  ],
+  "source": "TrackNet tennis dataset · Huang et al.",
+  "source_url": "https://arxiv.org/abs/1907.03698",
+  "hands": [
+    "R",
+    "R"
+  ]
+}

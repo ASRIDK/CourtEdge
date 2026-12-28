@@ -1,0 +1,12 @@
+{
+  "title": "Laver Cup",
+  "stage": "TrackNet · Game 7, clip 2",
+  "far": "Roger Federer",
+  "near": "Nick Kyrgios",
+  "source": "TrackNet tennis dataset · Huang et al.",
+  "source_url": "https://arxiv.org/abs/1907.03698",
+  "hands": [
+    "R",
+    "R"
+  ]
+}

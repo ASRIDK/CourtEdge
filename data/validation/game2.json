@@ -1,0 +1,12 @@
+{
+  "title": "Eastbourne",
+  "stage": "TrackNet · Game 2, clip 2",
+  "far": "Novak Djokovic",
+  "near": "Gaël Monfils",
+  "source": "TrackNet tennis dataset · Huang et al.",
+  "source_url": "https://arxiv.org/abs/1907.03698",
+  "hands": [
+    "R",
+    "R"
+  ]
+}

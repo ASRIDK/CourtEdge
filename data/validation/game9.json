@@ -1,0 +1,30 @@
+{
+  "title": "US Open",
+  "stage": "TrackNet · Game 9, clip 2",
+  "far": "Simona Halep",
+  "near": "Maria Sharapova",
+  "corners": [
+    [
+      0.33625,
+      0.22444444444444445
+    ],
+    [
+      0.6725,
+      0.2222222222222222
+    ],
+    [
+      0.8425,
+      0.8
+    ],
+    [
+      0.1675,
+      0.8
+    ]
+  ],
+  "source": "TrackNet tennis dataset · Huang et al.",
+  "source_url": "https://arxiv.org/abs/1907.03698",
+  "hands": [
+    "R",
+    "R"
+  ]
+}

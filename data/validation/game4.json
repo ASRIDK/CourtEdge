@@ -1,0 +1,30 @@
+{
+  "title": "Clay court",
+  "stage": "TrackNet · Game 4, clip 3",
+  "far": "Far player",
+  "near": "Near player",
+  "corners": [
+    [
+      0.36125,
+      0.20444444444444446
+    ],
+    [
+      0.64125,
+      0.20444444444444446
+    ],
+    [
+      0.9425,
+      0.6155555555555555
+    ],
+    [
+      0.05125,
+      0.6155555555555555
+    ]
+  ],
+  "source": "TrackNet tennis dataset · Huang et al.",
+  "source_url": "https://arxiv.org/abs/1907.03698",
+  "hands": [
+    null,
+    null
+  ]
+}
